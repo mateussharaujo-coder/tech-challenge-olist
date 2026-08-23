@@ -5,6 +5,10 @@
 calculado com data de referência = último dia de pedido no dataset + 1 dia.
 
 ## Métricas-chave
+> ⚠️ **Pendente de recálculo** (correção de 2026-08-23): os valores abaixo foram gerados
+> com pedidos `canceled`/`unavailable` ainda incluídos no cálculo de RFM (recompra,
+> ticket médio) e distribuição de pagamento — ver "Decisões de dados aplicadas".
+> Atualizar após rodar `04_comportamento_pagamentos.ipynb` corrigido.
 
 - **Meio de pagamento dominante**: cartão de crédito, 76,6% dos pedidos (boleto
   19,9%, voucher 2,0%, débito 1,5%).
@@ -43,6 +47,12 @@ calculado com data de referência = último dia de pedido no dataset + 1 dia.
 
 ## Decisões de dados aplicadas
 
+- **Correção (2026-08-23):** o cálculo de `pedidos` passou a excluir explicitamente
+  pedidos com `order_status` em `canceled`/`unavailable`, mesmo critério aplicado na
+  Trilha 1 (Receita). Antes, esses pedidos entravam no RFM (recompra, ticket médio) e
+  na distribuição de meios de pagamento, o que infla artificialmente esses números
+  (pedidos cancelados/indisponíveis não representam receita nem comportamento de
+  pagamento efetivado).
 - 3 pedidos com `payment_type_principal = "not_defined"` — mantidos, sem impacto
   relevante (0,003% da base).
 - 2 pedidos com `payment_installments_max = 0` — inconsistência pontual de registro,

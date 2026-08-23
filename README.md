@@ -1,7 +1,6 @@
 # Tech Challenge — Fase 1 | Case E-commerce Olist
 
-Relatório executivo para investidores e acionistas do setor de e-commerce, baseado no
-Brazilian E-Commerce Public Dataset by Olist (~100 mil pedidos, 2016–2018).
+Relatório executivo para investidores e acionistas do setor de e-commerce, baseado no Brazilian E-Commerce Public Dataset by Olist (~100 mil pedidos, 2016–2018).
 
 ## Objetivo
 
@@ -56,14 +55,9 @@ tech-challenge-olist/
 
 ## Decisões de limpeza de dados
 
-775 pedidos sem item associado em order_items (603 unavailable, 164 canceled, 5 created, 2 invoiced, 1 shipped) — mantidos no df via left join com colunas de item nulas; excluídos de análises de receita/produto, considerados em análises de cancelamento/funil.
+775 pedidos sem item associado em order_items (603 unavailable, 164 canceled, 5 created, 2 invoiced, 1 shipped). 
 
-## Time
-
-<!-- Nomes dos integrantes do grupo -->
-
-## Entregáveis
-
-- Repositório GitHub (este repo)
-- Apresentação executiva (link)
-- Vídeo executivo (até 5 min, link)
+Estes 775 pedidos foram:
+1. mantidos no df via left join com colunas de item nulas; 
+2. excluídos de análises de receita/produto; e
+3. considerados em análises de cancelamento/funil.
