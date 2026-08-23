@@ -18,6 +18,7 @@
   (brinquedos, melhor) entre as 10 categorias com mais volume.
 - **Risco de churn**: 13.595 pedidos (**13,78% do total**) são de clientes na
   primeira compra com nota baixa (≤2) — provável perda definitiva desses clientes.
+  ⚠️ *Pendente de recálculo (correção de 2026-08-23)* — ver "Decisões de dados aplicadas".
 
 ## Achados
 
@@ -47,6 +48,14 @@
 
 ## Decisões de dados aplicadas
 
+- **Correção (2026-08-23):** esta trilha mantém deliberadamente pedidos
+  `canceled`/`unavailable` na análise de reviews — uma review de um pedido cancelado
+  ainda é sinal real de (in)satisfação, diferente da Trilha 1 (Receita), onde esses
+  pedidos são excluídos por não representarem receita. A única mudança aplicada foi na
+  definição de `frequencia` usada no cálculo de risco de churn, agora calculada só
+  sobre pedidos válidos (exclui `canceled`/`unavailable`), para usar a mesma definição
+  de "recompra" da Trilha 3 — por isso o número de 13.595 pedidos em risco está
+  pendente de recálculo.
 - Text mining limitado a contagem de frequência de palavras (sem stopwords comuns),
   aplicado apenas a reviews com nota ≤2 e comentário preenchido — abordagem
   simplificada, suficiente para identificar temas recorrentes sem exigir NLP

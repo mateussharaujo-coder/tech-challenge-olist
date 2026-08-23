@@ -7,6 +7,11 @@ volume quase zero, operação recém-iniciada) e set/2018 (mês incompleto, dado
 o dia 3).
 
 ## Métricas-chave (período maduro)
+> ⚠️ **Pendente de recálculo.** Os valores abaixo foram gerados *antes* da correção
+> descrita em "Decisões de dados aplicadas" (pedidos `canceled`/`unavailable` com
+> item associado ainda entravam na receita). Após rodar o notebook corrigido, atualizar
+> estes números.
+
 - **Pedidos**: 98.353
 - **Receita total**: R$ 15.786.203,57
 - **Ticket médio**: estável na faixa de R$ 140–180/pedido ao longo de todo o período
@@ -36,6 +41,13 @@ o dia 3).
 - Excluídos da análise de receita os 775 pedidos sem item associado em
   `order_items` (majoritariamente `unavailable`/`canceled`) — sem `price`, não
   representam receita.
+- **Correção (2026-08-23):** o filtro anterior só removia pedidos sem `price`, o
+  que deixava passar pedidos `canceled`/`unavailable` que *tinham* item associado
+  (existem 619 `canceled` e 609 `unavailable` no total, mas só 775 pedidos sem
+  item no total — logo várias centenas desses pedidos cancelados/indisponíveis
+  ainda somavam receita indevidamente). `02_receita.ipynb` agora filtra
+  explicitamente `~order_status.isin(["canceled", "unavailable"])` além do
+  `price.notnull()`.
 - Ticket médio e contagem de pedidos calculados no nível de **pedido**
   (`order_id` único), não no nível de item, para evitar inflar os números por
   pedidos com múltiplos itens.
