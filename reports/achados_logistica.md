@@ -64,6 +64,11 @@ Para as métricas de lead time por etapa e o desempenho por região, foram exclu
   usam colunas não afetadas por essa inconsistência.
 - Métricas de lead time e atraso calculadas apenas sobre pedidos com
   `entrega_completa == True`, já que pedidos sem entrega não têm como ser medidos.
+- **Verificação (2026-08-23):** ao corrigir a Trilha 1 (Receita) para excluir
+  pedidos `canceled`/`unavailable`, esta trilha foi conferida e **não precisou de
+  ajuste** — `entrega_completa == True` já exige `order_delivered_customer_date`
+  preenchido, o que por construção exclui pedidos `canceled`/`unavailable` (ver base
+  de análise acima). Nenhum número desta trilha muda.
 
 ## Próximos passos
 - Cruzar achado de atraso × nota com a Trilha 4 (Satisfação do Cliente) para

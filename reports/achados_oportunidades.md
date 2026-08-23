@@ -4,13 +4,17 @@ Esta trilha sintetiza os achados das Trilhas 1-4 em oportunidades quantificadas 
 recomendações acionáveis para investidores.
 
 ## Métricas-chave
+> ⚠️ **Pendente de recálculo** (correção de 2026-08-23): as três métricas abaixo
+> dependem de números das Trilhas 1, 3 e 4 recalculados após a correção do filtro
+> `canceled`/`unavailable` — ver "Limitações desta estimativa".
 
 - **Frete em estados remotos custa 50-61% do valor do produto** (RR, RO, MA, AC,
   PI, RN, AM, PB, TO, AL) — mesmos estados identificados na Trilha 2 com pior
   desempenho logístico.
 - **Sellers com nota baixa têm lead time 2-3x maior** que sellers top (13-27 dias
   vs. 4-15 dias) — a correlação entrega × satisfação se confirma no nível
-  individual de seller, não só agregado.
+  individual de seller, não só agregado (métrica não afetada pela correção de
+  canceled/unavailable).
 - **Impacto financeiro estimado do churn de primeira compra**: ~13.595 clientes
   com alta probabilidade de nunca recomprar (nota ≤2 na primeira compra),
   representando aproximadamente **R$ 2.264.824,93** em receita futura
@@ -58,3 +62,10 @@ de impacto duplo: mais satisfação + mais recompra.
 O impacto financeiro do churn é uma aproximação simples (clientes em risco ×
 ticket médio geral), não um modelo preditivo de LTV. Serve como ordem de grandeza
 para priorização, não como número definitivo de ROI.
+
+**Correção (2026-08-23):** `pedidos_validos` (razão frete/preço) e o `ticket_medio_cliente`
+usado nesta estimativa agora excluem pedidos `canceled`/`unavailable`, mesmo critério
+aplicado na Trilha 1 (Receita) e na Trilha 3 (Comportamento e Pagamentos). O número de
+13.595 clientes em risco vem da Trilha 4, também pendente de recálculo. Reexecutar
+`04_comportamento_pagamentos.ipynb` → `05_satisfacao_cliente.ipynb` →
+`06_oportunidades.ipynb` nessa ordem antes de atualizar os números desta trilha.
